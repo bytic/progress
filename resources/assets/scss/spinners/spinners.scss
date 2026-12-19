@@ -15,7 +15,9 @@
 @import 'pulsing/pulsing02';
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-spinner {
+  .progress-spinner,
+  .progress-spinner::before,
+  .progress-spinner::after {
     animation-duration: 2.5s;
   }
 }
