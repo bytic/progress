@@ -26,7 +26,7 @@ class TextSwitching
             },
             $texts
         );
-        return '<div class="progress-loaders-text ' . $type . ' count-' . count($texts) . '">'
+        return '<div class="progress-loaders-text ' . $type . ' count-' . count($texts) . '" role="status" aria-live="polite">'
             . implode('', $items)
             . '</div>';
     }

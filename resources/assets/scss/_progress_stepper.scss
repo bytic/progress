@@ -1,71 +1,77 @@
+@supports (color: color-mix(in srgb, red, white)) {
+  .progress-stepper {
+    --_progress-done-background: color-mix(in srgb, var(--progress-stepper-accent) 15%, white);
+    --_progress-done-border: color-mix(in srgb, var(--progress-stepper-accent) 30%, white);
+    --_progress-done-line: color-mix(in srgb, var(--progress-stepper-accent) 50%, white);
+    --_progress-active-shadow: 0 0 0 5px color-mix(in srgb, var(--progress-stepper-accent) 10%, transparent),
+      0 6px 16px color-mix(in srgb, var(--progress-stepper-accent) 16%, transparent);
+  }
+}
+
 .progress-stepper {
-  padding: $progress_stepper_font_size 0;
-  overflow: hidden;
-
   display: flex;
-
-  /*CSS counters to number the steps*/
+  width: 100%;
+  padding: 0.5rem 0;
   counter-reset: step;
 }
 
 .progress-stepper .step {
   position: relative;
-
+  flex: 1;
+  min-width: 0;
   color: $progress_stepper_item_color;
-
-  list-style-type: none;
-  text-transform: uppercase;
   text-align: center;
+  list-style: none;
   font-size: $progress_stepper_font_size;
+  line-height: 1.35;
 
-  letter-spacing: 1px;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) / 2);
+    width: calc(50% - var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) / 2 - 0.25rem);
+    height: $progress_stepper_line_width;
+    background: $progress_stepper_line_color;
+  }
+
+  &::before { left: 0; }
+  &::after { right: 0; }
+  &:first-child::before,
+  &:last-child::after { display: none; }
 }
 
 .progress-stepper .step .figure {
   position: relative;
-  width: $progress_stepper_font_size * 1.5;
-  height: $progress_stepper_font_size * 1.5;
-  display: block;
-
-  margin: 0 auto;
-
+  z-index: 2;
+  box-sizing: border-box;
+  width: var(--progress-stepper-figure-size, #{$progress_stepper_figure_size});
+  height: var(--progress-stepper-figure-size, #{$progress_stepper_figure_size});
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.625rem;
+  border: 1.5px solid #cbd5e1;
   border-radius: 50%;
-  background-color: #fff;
-  padding: 0;
-
-  border: 1px solid $progress_stepper_item_icon_color;
-  z-index: 1;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .progress-stepper .step .icon,
-.progress-stepper .step .count,
-{
+.progress-stepper .step .count {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-
-  text-align: center;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .progress-stepper .step .icon {
+  z-index: 2;
   color: $progress_stepper_item_icon_color;
-
-  > * {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-  }
-}
-
-.progress-stepper .step .count {
-  line-height: 2em;
-  display: inline-block;
-  font-weight: bold;
-  z-index: 3;
 }
 
 .progress-stepper .step.done .count,
@@ -73,175 +79,109 @@
   display: none;
 }
 
-.progress-stepper .step .label {
-  z-index: 3;
-}
-
-.progress-stepper .done {
+.progress-stepper .step.done {
   color: $progress_stepper_done_color;
 
+  &::before,
+  &::after {
+    background: var(--_progress-done-line, #{$progress_stepper_done_line_color});
+  }
+
   .figure {
-    background-color: $progress_stepper_done_icon_background;
-    border: 0;
+    border-color: var(--_progress-done-border, #{mix($progress_stepper_color_active, white, 30%)});
+    background: var(--_progress-done-background, #{$progress_stepper_done_icon_background});
   }
 
   .icon {
+    color: var(--progress-stepper-accent, #{$progress_stepper_active_icon_background});
 
-    * {
-      display: none;
-    }
+    * { display: none; }
 
-    // Checkmark done
-    &:after {
-      position: absolute;
-      top: 50%;
-      left: 50%;
+    &::after {
       content: "";
-      display: inline-block;
-      width: 0.5em;
-      height: 0.8em;
-      border: solid white;
-      border-top: 10px;
-      border-left: 10px;
-      -webkit-transform: translate(-50%, -50%) rotate(45deg); // tilts the shape
-      -moz-transform: translate(-50%, -50%) rotate(45deg);
-      -o-transform: translate(-50%, -50%) rotate(45deg);
-      transform: translate(-50%, -50%) rotate(45deg);
+      width: 0.45rem;
+      height: 0.75rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: translateY(-0.08rem) rotate(45deg);
     }
   }
-
 }
 
-.progress-stepper .active {
-  color: $progress_stepper_active_color;
+.progress-stepper .step.active {
+  color: var(--progress-stepper-accent, #{$progress_stepper_active_color});
+
+  &::before { background: var(--_progress-done-line, #{$progress_stepper_done_line_color}); }
 
   .figure {
-    background-color: $progress_stepper_active_icon_background;
-    border: 0;
+    border-color: var(--progress-stepper-accent, #{$progress_stepper_active_icon_background});
+    background: var(--progress-stepper-accent, #{$progress_stepper_active_icon_background});
+    box-shadow: var(--_progress-active-shadow, #{0 0 0 5px rgba($progress_stepper_active_color, 0.1), 0 6px 16px rgba($progress_stepper_active_color, 0.16)});
   }
 
   .icon,
-  .count {
-    color: #fff;
-  }
-
-  .icon {
-    // Checkmark active
-    &:after {
-      position: absolute;
-      top: 51%;
-      left: -17%;
-      content: "";
-      display: inline-block;
-      width: 0.6em;
-      height: 0.6em;
-      border: solid $progress_stepper_done_icon_background;
-      border-top: 10px;
-      border-left: 10px;
-      -webkit-transform: translate(-50%, -50%) rotate(315deg); // tilts the shape
-      -moz-transform: translate(-50%, -50%) rotate(315deg);
-      -o-transform: translate(-50%, -50%) rotate(315deg);
-      transform: translate(-50%, -50%) rotate(315deg);
-    }
-  }
+  .count { color: #fff; }
 
   .label {
-    color: $progress_stepper_active_label_color;
-    font-weight: bold;
+    @if $progress_stepper_active_label_color != null {
+      color: var(--progress-stepper-accent, #{$progress_stepper_active_label_color});
+    } @else {
+      color: var(--progress-stepper-accent, #{$progress_stepper_active_color});
+    }
+    font-weight: 700;
   }
 }
 
-@media (min-width: 600px) {
-  .progress-stepper {
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
-    justify-content: space-between;
-  }
-
-  .progress-stepper .step {
-    -webkit-box-flex: 1;
-    -ms-flex: 1;
-    flex: 1;
-
-    &::after,
-    &:before {
-      content: '';
-      width: 50%;
-      height: $progress_stepper_line_width;
-      background: $progress_stepper_line_color;
-      position: absolute;
-      top: $progress_stepper_font_size;
-      transform: translate(0, -$progress_stepper_line_width/2);
-    }
-
-    &:before {
-      left: 0;
-    }
-
-    &::after {
-      right: 0;
-    }
-
-    &:first-child::before {
-      display: none;
-    }
-
-    &:last-child::after {
-      display: none;
-    }
-  }
-  .progress-stepper .step .figure {
-    margin: 0 auto;
-  }
-
-  // LINES COLO
-  .progress-stepper .step.done {
-    &::before,
-    &::after {
-      background: $progress_stepper_done_line_color;
-    }
-  }
-  .progress-stepper .step.active {
-    &::before {
-      background: $progress_stepper_done_line_color;
-    }
-  }
-
-  .progress-stepper .step .figure {
-    width: $progress_stepper_font_size * 2;
-    height: $progress_stepper_font_size * 2;
-  }
-  .progress-stepper .step .icon {
-    z-index: 1;
-  }
+.progress-stepper .step .label {
+  display: block;
+  max-width: 9rem;
+  margin: 0 auto;
+  padding: 0 0.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 599px) {
   .progress-stepper {
-    flex-direction: column !important;
+    flex-direction: column;
   }
 
   .progress-stepper .step {
-    flex: 1 0 100%;
-    font-size: $progress_stepper_font_size_mobile;
-    padding: 4px 0;
-    border-bottom: 1px solid $progress_stepper_item_icon_color;
+    flex: 0 0 auto;
+    min-height: 3.75rem;
+    display: grid;
+    grid-template-columns: calc(var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) + 0.5rem) 1fr;
+    align-items: center;
+    text-align: left;
 
-    .figure {
-      float: left;
+    &::before,
+    &::after {
+      left: calc(var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) / 2);
+      top: 0;
+      width: $progress_stepper_line_width;
+      height: 50%;
     }
 
-    .label {
-      margin-left: $progress_stepper_font_size_mobile;
-      text-align: left;
-      float: left;
-    }
+    &::before { display: block; }
+    &::after { top: 50%; right: auto; display: block; }
+    &:first-child::before,
+    &:last-child::after { display: none; }
   }
 
-  .progress-stepper .step.done {
+  .progress-stepper .step .figure {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
 
-    .label {
-      font-size: $progress_stepper_font_size * 0.8;
-    }
+  .progress-stepper .step .label {
+    max-width: none;
+    margin: 0;
+    padding: 0 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-stepper .step .figure {
+    transition: none;
   }
 }

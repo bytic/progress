@@ -5,8 +5,10 @@ use ByTIC\Progress\Stepper\Steps\ProgressStep;
 
 ?>
 <div class="container">
-    <h3 class="title">Progress Stepper</h3>
-
+    <div class="section-heading">
+        <h2>Progress stepper</h2>
+        <span class="text-secondary small">Horizontal / responsive</span>
+    </div>
 
     <pre><code>
 $stepper = ProgressStepper::build()

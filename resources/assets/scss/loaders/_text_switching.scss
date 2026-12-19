@@ -118,3 +118,13 @@ $progress-loaders-text-div-height: $progress-loaders-text-font-size*1.2;
     transform: translateY(0px);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-loaders-text.animate-down-once div {
+    animation: none;
+  }
+
+  .progress-loaders-text.animate-down-once div:last-child {
+    opacity: 1;
+  }
+}
