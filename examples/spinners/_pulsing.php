@@ -2,7 +2,10 @@
 
 ?>
 <div class="container">
-    <h3 class="title">Spinners pulsing</h3>
+    <div class="section-heading">
+        <h2>Pulsing indicators</h2>
+        <span class="text-secondary small">2 variants</span>
+    </div>
 
     <pre><code>
 echo \ByTIC\Progress\Spinners\SpinnerPulsing::pulsing01();
@@ -11,12 +14,10 @@ echo \ByTIC\Progress\Spinners\SpinnerPulsing::pulsing01();
     <div class="row">
         <?php $circles = ['pulsing01','pulsing02']; ?>
         <?php foreach ($circles as $circle) { ?>
-            <div class="col col-sm-3 mb-4">
-                <div class="bg-light position-relative">
-                    <div class="position-absolute top-0 end-0 m-3">
-                        <?php echo $circle ?>
-                    </div>
-                    <div class="container-spinner p-5 mt-10">
+            <div class="col-6 col-lg-3 mb-3">
+                <div class="demo-card">
+                    <div class="demo-card-header"><strong class="small"><?php echo $circle ?></strong></div>
+                    <div class="demo-card-body">
                         <?php echo \ByTIC\Progress\Spinners\SpinnerPulsing::$circle(); ?>
                     </div>
                 </div>

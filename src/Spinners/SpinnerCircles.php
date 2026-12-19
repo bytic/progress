@@ -96,6 +96,6 @@ class SpinnerCircles
         $duration = null,
         $align = null
     ) {
-        return '<div class="progress-spinner progress-spinners-' . $type . '">Loading...</div>';
+        return '<div class="progress-spinner progress-spinners-' . $type . '" role="status" aria-label="Loading"><span class="visually-hidden">Loading...</span></div>';
     }
 }

@@ -27,7 +27,9 @@ class DefaultRenderer
 
     public function render(): string
     {
-        $return = '<div class="progress-stepper">' . $this->renderSteps($this->stepper->getSteps()) . '</div>';
+        $return = '<div class="progress-stepper" role="list" aria-label="Progress steps">'
+            . $this->renderSteps($this->stepper->getSteps())
+            . '</div>';
         return $return;
     }
 
@@ -46,7 +48,8 @@ class DefaultRenderer
 
     protected function renderStep(ProgressStep $step): string
     {
-        return '<div class="step ' . $this->renderStepClasses($step) . '">'
+        $ariaCurrent = $step->isActive() ? ' aria-current="step"' : '';
+        return '<div class="step ' . $this->renderStepClasses($step) . '" role="listitem"' . $ariaCurrent . '>'
             . '<div class="figure">'
             . $this->renderStepIcon($step)
             . $this->renderStepPosition($step)
