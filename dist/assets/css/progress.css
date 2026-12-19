@@ -1,3 +1,12 @@
+@supports (color: color-mix(in srgb, red, white)) {
+  .progress-stepper {
+    --_progress-done-background: color-mix(in srgb, var(--progress-stepper-accent) 15%, white);
+    --_progress-done-border: color-mix(in srgb, var(--progress-stepper-accent) 30%, white);
+    --_progress-done-line: color-mix(in srgb, var(--progress-stepper-accent) 50%, white);
+    --_progress-active-shadow: 0 0 0 5px color-mix(in srgb, var(--progress-stepper-accent) 10%, transparent),
+      0 6px 16px color-mix(in srgb, var(--progress-stepper-accent) 16%, transparent);
+  }
+}
 .progress-stepper {
   display: flex;
   width: 100%;
@@ -18,8 +27,8 @@
 .progress-stepper .step::before, .progress-stepper .step::after {
   content: "";
   position: absolute;
-  top: 1.125rem;
-  width: calc(50% - 1.375rem);
+  top: calc(var(--progress-stepper-figure-size, 2.25rem) / 2);
+  width: calc(50% - var(--progress-stepper-figure-size, 2.25rem) / 2 - 0.25rem);
   height: 2px;
   background: #e8edf5;
 }
@@ -36,8 +45,9 @@
 .progress-stepper .step .figure {
   position: relative;
   z-index: 2;
-  width: 2.25rem;
-  height: 2.25rem;
+  box-sizing: border-box;
+  width: var(--progress-stepper-figure-size, 2.25rem);
+  height: var(--progress-stepper-figure-size, 2.25rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -74,14 +84,14 @@
   color: #64748b;
 }
 .progress-stepper .step.done::before, .progress-stepper .step.done::after {
-  background: #93c5fd;
+  background: var(--_progress-done-line, #92b1f5);
 }
 .progress-stepper .step.done .figure {
-  border-color: #bfdbfe;
-  background: #dbeafe;
+  border-color: var(--_progress-done-border, rgb(74.3529411765%, 81.6470588235%, 97.6470588235%));
+  background: var(--_progress-done-background, rgb(87.1764705882%, 90.8235294118%, 98.8235294118%));
 }
 .progress-stepper .step.done .icon {
-  color: #2563eb;
+  color: var(--progress-stepper-accent, #2563eb);
 }
 .progress-stepper .step.done .icon * {
   display: none;
@@ -96,22 +106,22 @@
 }
 
 .progress-stepper .step.active {
-  color: #2563eb;
+  color: var(--progress-stepper-accent, #2563eb);
 }
 .progress-stepper .step.active::before {
-  background: #93c5fd;
+  background: var(--_progress-done-line, #92b1f5);
 }
 .progress-stepper .step.active .figure {
-  border-color: #2563eb;
-  background: #2563eb;
-  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1), 0 6px 16px rgba(37, 99, 235, 0.16);
+  border-color: var(--progress-stepper-accent, #2563eb);
+  background: var(--progress-stepper-accent, #2563eb);
+  box-shadow: var(--_progress-active-shadow, 0 0 0 5px rgba(37, 99, 235, 0.1), 0 6px 16px rgba(37, 99, 235, 0.16));
 }
 .progress-stepper .step.active .icon,
 .progress-stepper .step.active .count {
   color: #fff;
 }
 .progress-stepper .step.active .label {
-  color: #2563eb;
+  color: var(--progress-stepper-accent, #2563eb);
   font-weight: 700;
 }
 
@@ -132,12 +142,12 @@
     flex: 0 0 auto;
     min-height: 3.75rem;
     display: grid;
-    grid-template-columns: 2.75rem 1fr;
+    grid-template-columns: calc(var(--progress-stepper-figure-size, 2.25rem) + 0.5rem) 1fr;
     align-items: center;
     text-align: left;
   }
   .progress-stepper .step::before, .progress-stepper .step::after {
-    left: 1.375rem;
+    left: calc(var(--progress-stepper-figure-size, 2.25rem) / 2);
     top: 0;
     width: 2px;
     height: 50%;

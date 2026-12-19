@@ -1,3 +1,13 @@
+@supports (color: color-mix(in srgb, red, white)) {
+  .progress-stepper {
+    --_progress-done-background: color-mix(in srgb, var(--progress-stepper-accent) 15%, white);
+    --_progress-done-border: color-mix(in srgb, var(--progress-stepper-accent) 30%, white);
+    --_progress-done-line: color-mix(in srgb, var(--progress-stepper-accent) 50%, white);
+    --_progress-active-shadow: 0 0 0 5px color-mix(in srgb, var(--progress-stepper-accent) 10%, transparent),
+      0 6px 16px color-mix(in srgb, var(--progress-stepper-accent) 16%, transparent);
+  }
+}
+
 .progress-stepper {
   display: flex;
   width: 100%;
@@ -9,7 +19,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  color: #94a3b8;
+  color: $progress_stepper_item_color;
   text-align: center;
   list-style: none;
   font-size: $progress_stepper_font_size;
@@ -19,8 +29,8 @@
   &::after {
     content: "";
     position: absolute;
-    top: 1.125rem;
-    width: calc(50% - 1.375rem);
+    top: calc(var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) / 2);
+    width: calc(50% - var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) / 2 - 0.25rem);
     height: $progress_stepper_line_width;
     background: $progress_stepper_line_color;
   }
@@ -34,8 +44,9 @@
 .progress-stepper .step .figure {
   position: relative;
   z-index: 2;
-  width: 2.25rem;
-  height: 2.25rem;
+  box-sizing: border-box;
+  width: var(--progress-stepper-figure-size, #{$progress_stepper_figure_size});
+  height: var(--progress-stepper-figure-size, #{$progress_stepper_figure_size});
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,7 +71,7 @@
 
 .progress-stepper .step .icon {
   z-index: 2;
-  color: #64748b;
+  color: $progress_stepper_item_icon_color;
 }
 
 .progress-stepper .step.done .count,
@@ -73,16 +84,16 @@
 
   &::before,
   &::after {
-    background: $progress_stepper_done_line_color;
+    background: var(--_progress-done-line, #{$progress_stepper_done_line_color});
   }
 
   .figure {
-    border-color: #bfdbfe;
-    background: $progress_stepper_done_icon_background;
+    border-color: var(--_progress-done-border, #{mix($progress_stepper_color_active, white, 30%)});
+    background: var(--_progress-done-background, #{$progress_stepper_done_icon_background});
   }
 
   .icon {
-    color: $progress_stepper_active_icon_background;
+    color: var(--progress-stepper-accent, #{$progress_stepper_active_icon_background});
 
     * { display: none; }
 
@@ -98,14 +109,14 @@
 }
 
 .progress-stepper .step.active {
-  color: $progress_stepper_active_color;
+  color: var(--progress-stepper-accent, #{$progress_stepper_active_color});
 
-  &::before { background: $progress_stepper_done_line_color; }
+  &::before { background: var(--_progress-done-line, #{$progress_stepper_done_line_color}); }
 
   .figure {
-    border-color: $progress_stepper_active_icon_background;
-    background: $progress_stepper_active_icon_background;
-    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1), 0 6px 16px rgba(37, 99, 235, 0.16);
+    border-color: var(--progress-stepper-accent, #{$progress_stepper_active_icon_background});
+    background: var(--progress-stepper-accent, #{$progress_stepper_active_icon_background});
+    box-shadow: var(--_progress-active-shadow, #{0 0 0 5px rgba($progress_stepper_active_color, 0.1), 0 6px 16px rgba($progress_stepper_active_color, 0.16)});
   }
 
   .icon,
@@ -113,9 +124,9 @@
 
   .label {
     @if $progress_stepper_active_label_color != null {
-      color: $progress_stepper_active_label_color;
+      color: var(--progress-stepper-accent, #{$progress_stepper_active_label_color});
     } @else {
-      color: $progress_stepper_active_color;
+      color: var(--progress-stepper-accent, #{$progress_stepper_active_color});
     }
     font-weight: 700;
   }
@@ -139,13 +150,13 @@
     flex: 0 0 auto;
     min-height: 3.75rem;
     display: grid;
-    grid-template-columns: 2.75rem 1fr;
+    grid-template-columns: calc(var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) + 0.5rem) 1fr;
     align-items: center;
     text-align: left;
 
     &::before,
     &::after {
-      left: 1.375rem;
+      left: calc(var(--progress-stepper-figure-size, #{$progress_stepper_figure_size}) / 2);
       top: 0;
       width: $progress_stepper_line_width;
       height: 50%;
